@@ -11,6 +11,6 @@ Route::post('/login', LoginController::class);
 
 Route::middleware('auth:sanctum')
     ->group(static function () {
-        Route::post('/logout', LogOutController::class);
+        Route::delete('/logout', LogOutController::class);
         Route::get('/user', CurrentProfileController::class);
     });

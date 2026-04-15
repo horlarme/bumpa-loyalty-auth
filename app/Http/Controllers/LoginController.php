@@ -8,8 +8,18 @@ use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\Response;
 
+/**
+ * @tags Account
+ */
 class LoginController extends Controller
 {
+    /**
+     * Login
+     *
+     * Login to the application by providing email and password.
+     *
+     * @unauthenticated
+     */
     public function __invoke(LoginRequest $request)
     {
         $user = User::query()
@@ -24,6 +34,7 @@ class LoginController extends Controller
 
         return response()->json([
             'user' => new UserResource($user),
+            // JWT Authentication Token
             'token' => $user->createToken('auth-token')->plainTextToken,
         ]);
     }

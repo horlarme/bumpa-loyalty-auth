@@ -20,7 +20,7 @@ class LogOutControllerTest extends TestCase
             'Authorization' => 'Bearer '.$token->plainTextToken,
         ];
 
-        $this->postJson('/api/logout', headers: $headers)
+        $this->deleteJson('/api/logout', headers: $headers)
             ->assertNoContent();
 
         $this->actingAsGuest('sanctum');
@@ -31,7 +31,7 @@ class LogOutControllerTest extends TestCase
 
     public function test_unauthenticated_user_cannot_logout(): void
     {
-        $this->postJson('/api/logout')
+        $this->deleteJson('/api/logout')
             ->assertUnauthorized();
     }
 
@@ -45,7 +45,7 @@ class LogOutControllerTest extends TestCase
 
         $this->assertDatabaseCount('personal_access_tokens', 2);
 
-        $this->postJson('/api/logout', headers: [
+        $this->deleteJson('/api/logout', headers: [
             'Authorization' => 'Bearer '.$token1->plainTextToken,
         ])->assertNoContent();
 
