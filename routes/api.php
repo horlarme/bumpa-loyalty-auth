@@ -1,12 +1,16 @@
 <?php
 
+use App\Http\Controllers\CreateAccountController;
+use App\Http\Controllers\CurrentProfileController;
+use App\Http\Controllers\LoginController;
+use App\Http\Controllers\LogOutController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/register', \App\Http\Controllers\CreateAccountController::class);
-Route::post('/login', \App\Http\Controllers\LoginController::class);
+Route::post('/register', CreateAccountController::class);
+Route::post('/login', LoginController::class);
 
 Route::middleware('auth:sanctum')
     ->group(static function () {
-        Route::post('/logout', \App\Http\Controllers\LogOutController::class);
-        Route::get('/user', \App\Http\Controllers\CurrentProfileController::class);
+        Route::post('/logout', LogOutController::class);
+        Route::get('/user', CurrentProfileController::class);
     });

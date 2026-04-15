@@ -12,8 +12,7 @@ class CurrentProfileController extends Controller
     public function __invoke(
         Request $request,
         #[CurrentUser] User $user,
-    )
-    {
+    ) {
         return new UserResource($user);
     }
 }

@@ -11,8 +11,7 @@ class LogOutController extends Controller
     public function __invoke(
         Request $request,
         #[CurrentUser] User $user,
-    )
-    {
+    ) {
         $user->currentAccessToken()->forceDelete();
 
         return response()->noContent();

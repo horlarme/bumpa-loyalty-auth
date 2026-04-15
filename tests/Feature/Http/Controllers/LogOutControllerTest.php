@@ -4,9 +4,6 @@ namespace Tests\Feature\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Laravel\Sanctum\PersonalAccessToken;
-use Laravel\Sanctum\Sanctum;
 use Tests\TestCase;
 
 class LogOutControllerTest extends TestCase
@@ -20,7 +17,7 @@ class LogOutControllerTest extends TestCase
         $token = $user->createToken('test-token');
 
         $headers = [
-            'Authorization' => 'Bearer ' . $token->plainTextToken,
+            'Authorization' => 'Bearer '.$token->plainTextToken,
         ];
 
         $this->postJson('/api/logout', headers: $headers)
@@ -49,13 +46,13 @@ class LogOutControllerTest extends TestCase
         $this->assertDatabaseCount('personal_access_tokens', 2);
 
         $this->postJson('/api/logout', headers: [
-            'Authorization' => 'Bearer ' . $token1->plainTextToken,
+            'Authorization' => 'Bearer '.$token1->plainTextToken,
         ])->assertNoContent();
 
         $this->actingAsGuest('sanctum');
 
         $this->getJson('/api/user', headers: [
-            'Authorization' => 'Bearer ' . $token2->plainTextToken,
+            'Authorization' => 'Bearer '.$token2->plainTextToken,
         ])->assertSuccessful();
 
         $this->assertDatabaseCount('personal_access_tokens', 1);

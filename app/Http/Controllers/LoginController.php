@@ -16,10 +16,10 @@ class LoginController extends Controller
             ->where('email', $request->email)
             ->first();
 
-        abort_if (
+        abort_if(
             ! $user || ! Hash::check($request->password, $user->password),
             Response::HTTP_UNAUTHORIZED,
-                'The provided credentials are incorrect.',
+            'The provided credentials are incorrect.',
         );
 
         return response()->json([
